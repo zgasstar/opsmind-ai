@@ -65,6 +65,7 @@ opsmind-ai/
 ├── frontend/             # Next.js (planned)
 ├── docs/
 │   └── LEARNING_LOG.md   # Daily development log
+├── migrations/           # Alembic database migrations
 ├── main.py               # FastAPI entrypoint
 ├── requirements.txt
 ├── .env.example
@@ -144,14 +145,19 @@ docker run -d --name opsmind-db \
   pgvector/pgvector:pg16
 ```
 
-Enable the extension and create the schemas:
+Run the migrations (creates the `vector` extension, the `chat` and `rag` schemas, and all tables):
 
 ```bash
-docker exec -it opsmind-db psql -U opsmind -d opsmind -c \
-  "CREATE EXTENSION IF NOT EXISTS vector; CREATE SCHEMA IF NOT EXISTS chat; CREATE SCHEMA IF NOT EXISTS rag;"
+alembic upgrade head
 ```
 
-> Table migrations with Alembic are coming soon.
+After changing a model, create and apply a new migration:
+
+```bash
+alembic revision --autogenerate -m "describe your change"
+# review the generated file in migrations/versions/ before applying
+alembic upgrade head
+```
 
 ### 5. Run the Backend
 

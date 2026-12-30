@@ -12,7 +12,7 @@ class ChatMessages(Base):
 
     message_id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
 
-    session_id = Column(UUID(as_uuid=True), ForeignKey("chat.chat_sessions.session_id",ondelete="CASCADE"),nullable=False)
+    session_id = Column(UUID(as_uuid=True), ForeignKey("chat.chat_sessions.session_id",ondelete="CASCADE"),nullable=False, index=True)
     role = Column(String(50), nullable=False)
     content = Column(Text, nullable=False)
 
