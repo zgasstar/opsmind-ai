@@ -57,17 +57,17 @@ The main objectives of OpsMind AI are:
 
 ```text
 opsmind-ai/
-├── backend/
-│   ├── core/
-│   ├── modules/
-│   │   ├── chat/
-│   │   └── documents/
-│   ├── experiments/
-│   └── main.py
-├── frontend/
+├── core/                 # Database engine & session
+├── modules/
+│   ├── chat/             # Chat sessions, messages, LLM service
+│   └── documents/        # Document & chunk models (pgvector)
+├── experiments/          # Embedding, chunking & retrieval experiments
+├── frontend/             # Next.js (planned)
 ├── docs/
+│   └── LEARNING_LOG.md   # Daily development log
+├── main.py               # FastAPI entrypoint
+├── requirements.txt
 ├── .env.example
-├── .gitignore
 └── README.md
 ```
 
@@ -92,12 +92,6 @@ cd opsmind-ai
 ```
 
 ### 2. Backend Setup
-
-Navigate to the backend directory:
-
-```bash
-cd backend
-```
 
 Create and activate a virtual environment.
 
@@ -139,13 +133,29 @@ Update the configuration with your own database credentials and LLM provider set
 
 ### 4. Database Setup
 
-Start the PostgreSQL and pgvector services using Docker.
+Start PostgreSQL with pgvector using Docker:
 
-Follow the database configuration provided in the project documentation.
+```bash
+docker run -d --name opsmind-db \
+  -e POSTGRES_USER=opsmind \
+  -e POSTGRES_PASSWORD=opsmind \
+  -e POSTGRES_DB=opsmind \
+  -p 5432:5432 \
+  pgvector/pgvector:pg16
+```
+
+Enable the extension and create the schemas:
+
+```bash
+docker exec -it opsmind-db psql -U opsmind -d opsmind -c \
+  "CREATE EXTENSION IF NOT EXISTS vector; CREATE SCHEMA IF NOT EXISTS chat; CREATE SCHEMA IF NOT EXISTS rag;"
+```
+
+> Table migrations with Alembic are coming soon.
 
 ### 5. Run the Backend
 
-From the backend directory:
+From the project root:
 
 ```bash
 uvicorn main:app --reload
@@ -163,9 +173,9 @@ API documentation:
 http://localhost:8000/docs
 ```
 
-### 6. Run the Frontend
+### 6. Run the Frontend (planned)
 
-Open another terminal:
+> The frontend is not implemented yet. Once available, open another terminal:
 
 ```bash
 cd frontend
