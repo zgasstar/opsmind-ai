@@ -87,7 +87,7 @@ Make sure the following tools are installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/opsmind-ai.git
+git clone https://github.com/zgasstar/opsmind-ai.git
 cd opsmind-ai
 ```
 
