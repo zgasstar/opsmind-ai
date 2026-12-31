@@ -1,5 +1,6 @@
 import logging
 from core import database
+from core.dependencies import get_db
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 from uuid import UUID
@@ -15,13 +16,6 @@ router = APIRouter(
     prefix="/chat",
     tags=["Chat"],
 )
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 db_dependency: TypeAlias = Annotated[Session, Depends(get_db)]
 
@@ -85,4 +79,4 @@ async def chat(request: ChatRequest,  db: db_dependency):
     except Exception as e:
         db.rollback()
         logging.error(f"Error pada chat: {e}")
-        raise HTTPException(status_code=500, detail=f"Internal server error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Internal server error")

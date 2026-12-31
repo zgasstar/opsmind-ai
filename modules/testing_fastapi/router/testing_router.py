@@ -3,18 +3,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from typing import Annotated, TypeAlias
 from core.database import SessionLocal
+from core.dependencies import get_db
 
 router = APIRouter(
     prefix='/testing_fastapi',
     tags=['testing_fastapi']
 )
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 db_dependency: TypeAlias = Annotated[Session, Depends(get_db)]
 
